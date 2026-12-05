@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Verify Your AVENVERA Collectible</title>
   <meta name="description" content="Verify the authenticity and registration details of your AVENVERA collectible using its unique identification number.">
-  <link rel="icon" type="image/webp" href="Images/favicon.webp">
+  <link rel="icon" type="image/webp" href="Images/logo.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
@@ -48,7 +48,6 @@
     const input = document.getElementById("item-id");
     const result = document.getElementById("verify-result");
 
-    // Auto-verify from URL parameter
     const params = new URLSearchParams(window.location.search);
     const urlId = params.get("id");
     if (urlId) {
@@ -72,7 +71,6 @@
         const match = items.find(i => (i.id || "").toUpperCase() === id && i.published !== false);
 
         if (match) {
-          // Redirect to product page
           window.location.href = "products/" + match.id + ".html";
           return;
         }
