@@ -23,7 +23,7 @@
     <div class="container">
       <div class="product-hero">
         <div class="product-image-wrap">
-          <img src="../images/products/AVG-001-0003.webp" alt="Natural Quartz" onerror="this.parentElement.innerHTML='<div class=\'placeholder\'>AVG-001-0003</div>'">
+          <img src="../Images/products/AVG-001-0003.webp" alt="Natural Quartz" onerror="this.parentElement.innerHTML='<div class=\'placeholder\'>AVG-001-0003</div>'">
         </div>
         <div class="product-info">
           <div class="product-card-collection">The First 100</div>
@@ -123,7 +123,6 @@
 
   <div id="site-footer"></div>
   <script>
-    // Adjust header/footer paths for products/ subdirectory
     (function() {
       const headerScript = document.createElement("script");
       headerScript.textContent = `
@@ -171,7 +170,7 @@
                 <div class="footer-grid">
                   <div class="footer-brand">
                     <div class="logo-text">AVENVERA</div>
-                    <p>A Marketplace for Unique Collectibles &amp; Creations</p>
+                    <p>A Marketplace for Unique Collectibles & Creations</p>
                     <p class="footer-tagline">Own Something Unique.</p>
                   </div>
                   <div>
@@ -215,7 +214,6 @@
     })();
   </script>
   <script>
-    // Generate QR code pointing to this page
     document.addEventListener("DOMContentLoaded", function() {
       const url = window.location.href.split("?")[0];
       if (typeof QRCode !== "undefined") {
