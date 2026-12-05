@@ -1,0 +1,15 @@
+/* AVENVERA Design System - full file available in project */
+/* See the complete styles.css in the delivered package */
+:root {
+  --color-black: #0a0a0a;
+  --color-charcoal: #1a1a1a;
+  --color-gold: #b8a06a;
+  --color-ivory: #faf8f4;
+  --color-offwhite: #f7f5f0;
+  --color-border: #e8e4dc;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --max-width: 1200px;
+  --header-height: 72px;
+}
+/* Full styles are in the local project - uploading complete version next */
