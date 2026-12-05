@@ -1,1 +1,150 @@
-ac
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AVENVERA — Own Something Unique</title>
+  <meta name="description" content="AVENVERA is a marketplace for unique collectibles and creations. Discover individually documented gemstones and collectibles with permanent digital verification records.">
+  <meta property="og:title" content="AVENVERA — Own Something Unique">
+  <meta property="og:description" content="A marketplace for unique collectibles & creations. Every piece has its own identity, story and registered history.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://avenvera.com">
+  <link rel="icon" type="image/webp" href="images/favicon.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-eyebrow">AVENVERA Collectibles</div>
+        <h1>OWN SOMETHING UNIQUE.</h1>
+        <p class="lead">Discover individually documented collectibles and unique creations. Every AVENVERA collectible has its own identity, story and registered history.</p>
+        <div class="hero-actions">
+          <a href="items.html" class="btn btn-gold">Explore Collectibles</a>
+          <a href="verify.html" class="btn btn-outline-light">Verify an Item</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Concept -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="text-center" style="max-width: 720px; margin: 0 auto;">
+        <h2>More Than an Object.<br>A Unique Identity.</h2>
+        <p class="lead" style="margin: 1.5rem auto 0;">Every AVENVERA collectible receives an individual identification number and a permanent online record. From the moment it enters the registry, its specifications, photographs and ownership history are documented for transparency and lasting value.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Collectibles -->
+  <section class="section">
+    <div class="container">
+      <div class="text-center mb-3">
+        <h2>Featured Collectibles</h2>
+        <p class="lead" style="margin: 1rem auto 0;">A selection of recently registered pieces from the AVENVERA collection.</p>
+      </div>
+      <div id="featured-grid" class="card-grid">
+        <div class="loading">Loading collectibles…</div>
+      </div>
+      <div class="text-center mt-3">
+        <a href="items.html" class="btn btn-secondary">View Full Collection</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Verification CTA -->
+  <section class="section section-dark">
+    <div class="container">
+      <div class="text-center" style="max-width: 560px; margin: 0 auto;">
+        <h2>Every Piece Has Its Own Identity.</h2>
+        <p class="lead" style="margin: 1.25rem auto 2rem; color: rgba(255,255,255,0.65);">Every registered AVENVERA collectible has an individual online record. Verify its identification number, specifications and registration details.</p>
+        <form id="home-verify-form" class="search-bar" style="margin: 0 auto; max-width: 420px;">
+          <input type="text" class="form-input" id="home-verify-input" placeholder="Enter Item ID (e.g. AVG-001-0001)" required style="background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); color: #fff;">
+          <button type="submit" class="btn btn-gold">Verify</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Philosophy -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="text-center" style="max-width: 720px; margin: 0 auto;">
+        <h2>Uniqueness Deserves Recognition.</h2>
+        <p class="lead" style="margin: 1.5rem auto 0;">AVENVERA exists to honour objects that are truly unique. We focus on authenticity, careful documentation and transparent ownership records so that each collectible can be understood, verified and valued for what it truly is — unique.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="section">
+    <div class="container text-center">
+      <h2>Explore the World of AVENVERA.</h2>
+      <p class="lead" style="margin: 1rem auto 2rem;">Browse the current collection of individually documented collectibles.</p>
+      <a href="items.html" class="btn btn-primary">Explore Collectibles</a>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+
+  <script src="header.js"></script>
+  <script src="footer.js"></script>
+  <script>
+    // Load featured items
+    async function loadFeatured() {
+      const grid = document.getElementById("featured-grid");
+      try {
+        const res = await fetch("items.json");
+        const items = await res.json();
+        const published = items.filter(i => i.published !== false).slice(0, 6);
+        if (published.length === 0) {
+          grid.innerHTML = '<div class="empty-state"><h3>Collection Coming Soon</h3><p>New collectibles are being prepared for the registry.</p></div>';
+          return;
+        }
+        grid.innerHTML = published.map(item => `
+          <article class="product-card">
+            <a href="products/${item.id}.html" class="product-card-image">
+              ${item.image ? `<img src="${item.image}" alt="${item.name}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'placeholder\'>${item.id}</div>'">` : `<div class="placeholder">${item.id}</div>`}
+            </a>
+            <div class="product-card-body">
+              <div class="product-card-collection">${item.collection || "AVENVERA"}</div>
+              <h3 class="product-card-name"><a href="products/${item.id}.html">${item.name}</a></h3>
+              <div class="product-card-id">${item.id}</div>
+              <div class="product-card-meta">
+                <span class="status-badge ${getStatusClass(item)}">${item.verificationStatus || "Registered"}</span>
+                <a href="products/${item.id}.html" class="btn btn-sm btn-secondary">View Details</a>
+              </div>
+            </div>
+          </article>
+        `).join("");
+      } catch (e) {
+        grid.innerHTML = '<div class="empty-state"><p>Unable to load collectibles at this time.</p></div>';
+      }
+    }
+
+    function getStatusClass(item) {
+      const s = (item.verificationStatus || "").toLowerCase();
+      if (s.includes("verified")) return "status-verified";
+      if (s.includes("review")) return "status-review";
+      if (s.includes("broken") || s.includes("seal")) return "status-broken";
+      return "status-available";
+    }
+
+    document.getElementById("home-verify-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const id = document.getElementById("home-verify-input").value.trim().toUpperCase();
+      if (id) window.location.href = "verify.html?id=" + encodeURIComponent(id);
+    });
+
+    loadFeatured();
+  </script>
+</body>
+</html>
