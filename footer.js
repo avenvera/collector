@@ -6,7 +6,7 @@
         <div class="footer-grid">
           <div class="footer-brand">
             <div class="logo-text">AVENVERA</div>
-            <p>A Marketplace for Unique Collectibles & Creations</p>
+            <p>A Marketplace for Unique Collectibles &amp; Creations</p>
             <p class="footer-tagline">Own Something Unique.</p>
           </div>
           <div>

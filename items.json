@@ -1,0 +1,101 @@
+[
+  {
+    "id": "AVG-001-0001",
+    "name": "Natural Agate",
+    "collection": "The First 100",
+    "collectionNumber": "001",
+    "itemNumber": "0001",
+    "category": "Natural Gemstones",
+    "description": "A distinctive natural agate specimen featuring rich layered banding in warm earth tones. Each piece is unique in pattern and formation, carefully selected and documented for the AVENVERA registry.",
+    "image": "images/products/AVG-001-0001.webp",
+    "material": "Agate",
+    "weight": "28.4 ct",
+    "dimensions": "32 × 24 × 12 mm",
+    "colour": "Brown, cream and translucent white banding",
+    "origin": "Pakistan",
+    "initialPrice": 12500,
+    "registrationDate": "2026-12-01",
+    "currentOwner": "AVENVERA",
+    "ownershipDate": "2026-12-01",
+    "verificationStatus": "Verified",
+    "sealStatus": "Intact",
+    "productStatus": "Available",
+    "published": true,
+    "ownershipHistory": [
+      {
+        "owner": "AVENVERA",
+        "date": "2026-12-01",
+        "type": "Initial Registration",
+        "note": "Registered into the AVENVERA collectibles registry."
+      }
+    ]
+  },
+  {
+    "id": "AVG-001-0002",
+    "name": "Natural Jasper",
+    "collection": "The First 100",
+    "collectionNumber": "001",
+    "itemNumber": "0002",
+    "category": "Natural Gemstones",
+    "description": "An opaque jasper with intricate natural patterning in deep red and ochre tones. This specimen showcases the organic artistry of geological formation and is individually catalogued.",
+    "image": "images/products/AVG-001-0002.webp",
+    "material": "Jasper",
+    "weight": "41.2 ct",
+    "dimensions": "38 × 28 × 15 mm",
+    "colour": "Deep red with ochre and cream inclusions",
+    "origin": "Pakistan",
+    "initialPrice": 9800,
+    "registrationDate": "2026-12-02",
+    "currentOwner": "Private Collector",
+    "ownershipDate": "2026-12-03",
+    "verificationStatus": "Verified",
+    "sealStatus": "Intact",
+    "productStatus": "Sold",
+    "published": true,
+    "ownershipHistory": [
+      {
+        "owner": "AVENVERA",
+        "date": "2026-12-02",
+        "type": "Initial Registration",
+        "note": "Registered into the AVENVERA collectibles registry."
+      },
+      {
+        "owner": "Private Collector",
+        "date": "2026-12-03",
+        "type": "Ownership Transfer",
+        "note": "Transferred to private collection."
+      }
+    ]
+  },
+  {
+    "id": "AVG-001-0003",
+    "name": "Natural Quartz",
+    "collection": "The First 100",
+    "collectionNumber": "001",
+    "itemNumber": "0003",
+    "category": "Natural Gemstones",
+    "description": "A clear to lightly smoky natural quartz crystal with excellent transparency and well-defined terminations. Selected for its aesthetic presence and geological integrity.",
+    "image": "images/products/AVG-001-0003.webp",
+    "material": "Quartz",
+    "weight": "56.8 ct",
+    "dimensions": "45 × 22 × 18 mm",
+    "colour": "Colourless to light smoky",
+    "origin": "Pakistan",
+    "initialPrice": 7500,
+    "registrationDate": "2026-12-04",
+    "currentOwner": "AVENVERA",
+    "ownershipDate": "2026-12-04",
+    "verificationStatus": "Verified",
+    "sealStatus": "Intact",
+    "productStatus": "Available",
+    "published": true,
+    "ownershipHistory": [
+      {
+        "owner": "AVENVERA",
+        "date": "2026-12-04",
+        "type": "Initial Registration",
+        "note": "Registered into the AVENVERA collectibles registry."
+      }
+    ]
+  }
+]

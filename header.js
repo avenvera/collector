@@ -31,6 +31,7 @@
       document.body.insertAdjacentHTML("afterbegin", headerHTML);
     }
 
+    // Active page highlighting
     const path = window.location.pathname;
     const page = path.split("/").pop() || "index.html";
     const map = {
@@ -48,6 +49,7 @@
       }
     });
 
+    // Mobile toggle
     const toggle = document.querySelector(".nav-toggle");
     const nav = document.querySelector(".nav");
     if (toggle && nav) {
@@ -56,6 +58,8 @@
         toggle.classList.toggle("open", open);
         toggle.setAttribute("aria-expanded", open);
       });
+
+      // Close on link click (mobile)
       nav.querySelectorAll("a").forEach((a) => {
         a.addEventListener("click", () => {
           nav.classList.remove("open");

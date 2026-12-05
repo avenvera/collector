@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The AVENVERA Collection — Unique Collectibles</title>
+  <meta name="description" content="Browse the full AVENVERA collection of individually identified and documented collectibles. Search, filter and explore unique pieces.">
+  <link rel="icon" type="image/webp" href="Images/favicon.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <section class="page-header section-alt">
+    <div class="container">
+      <h1>THE AVENVERA COLLECTION</h1>
+      <p class="lead">Explore unique collectibles, individually identified and documented.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="filters">
+        <div class="filter-group" style="flex: 2; min-width: 220px;">
+          <label class="form-label" for="search-input">Search</label>
+          <input type="search" id="search-input" class="form-input" placeholder="Search by name or ID…">
+        </div>
+        <div class="filter-group">
+          <label class="form-label" for="filter-category">Category</label>
+          <select id="filter-category" class="form-select">
+            <option value="">All Categories</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label class="form-label" for="filter-collection">Collection</label>
+          <select id="filter-collection" class="form-select">
+            <option value="">All Collections</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label class="form-label" for="filter-status">Status</label>
+          <select id="filter-status" class="form-select">
+            <option value="">All Statuses</option>
+            <option value="Available">Available</option>
+            <option value="Sold">Sold</option>
+            <option value="Under Review">Under Review</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label class="form-label" for="sort-by">Sort</label>
+          <select id="sort-by" class="form-select">
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+            <option value="name">Name A–Z</option>
+            <option value="id">ID</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="results-count" class="text-muted text-small mb-2"></div>
+      <div id="items-grid" class="card-grid">
+        <div class="loading">Loading collectibles…</div>
+      </div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+  <script src="header.js"></script>
+  <script src="footer.js"></script>
+  <script>
+    let allItems = [];
+
+    async function loadItems() {
+      try {
+        const res = await fetch("items.json");
+        allItems = await res.json();
+        populateFilters();
+        renderItems();
+      } catch (e) {
+        document.getElementById("items-grid").innerHTML =
+          '<div class="empty-state"><h3>Unable to load collection</h3><p>Please try again later.</p></div>';
+      }
+    }
+
+    function populateFilters() {
+      const cats = [...new Set(allItems.map(i => i.category).filter(Boolean))].sort();
+      const cols = [...new Set(allItems.map(i => i.collection).filter(Boolean))].sort();
+      const catSelect = document.getElementById("filter-category");
+      const colSelect = document.getElementById("filter-collection");
+      cats.forEach(c => {
+        const opt = document.createElement("option");
+        opt.value = c;
+        opt.textContent = c;
+        catSelect.appendChild(opt);
+      });
+      cols.forEach(c => {
+        const opt = document.createElement("option");
+        opt.value = c;
+        opt.textContent = c;
+        colSelect.appendChild(opt);
+      });
+    }
+
+    function getFiltered() {
+      const q = document.getElementById("search-input").value.trim().toLowerCase();
+      const cat = document.getElementById("filter-category").value;
+      const col = document.getElementById("filter-collection").value;
+      const status = document.getElementById("filter-status").value;
+      const sort = document.getElementById("sort-by").value;
+
+      let list = allItems.filter(i => i.published !== false);
+
+      if (q) {
+        list = list.filter(i =>
+          (i.name || "").toLowerCase().includes(q) ||
+          (i.id || "").toLowerCase().includes(q) ||
+          (i.material || "").toLowerCase().includes(q)
+        );
+      }
+      if (cat) list = list.filter(i => i.category === cat);
+      if (col) list = list.filter(i => i.collection === col);
+      if (status) list = list.filter(i => (i.productStatus || "") === status);
+
+      list.sort((a, b) => {
+        if (sort === "newest") return (b.registrationDate || "").localeCompare(a.registrationDate || "");
+        if (sort === "oldest") return (a.registrationDate || "").localeCompare(b.registrationDate || "");
+        if (sort === "name") return (a.name || "").localeCompare(b.name || "");
+        return (a.id || "").localeCompare(b.id || "");
+      });
+
+      return list;
+    }
+
+    function getStatusClass(item) {
+      const s = (item.verificationStatus || "").toLowerCase();
+      if (s.includes("verified")) return "status-verified";
+      if (s.includes("review")) return "status-review";
+      if (s.includes("broken")) return "status-broken";
+      return "status-available";
+    }
+
+    function renderItems() {
+      const list = getFiltered();
+      const grid = document.getElementById("items-grid");
+      const count = document.getElementById("results-count");
+
+      count.textContent = list.length === 0
+        ? "No collectibles match your criteria."
+        : `Showing ${list.length} collectible${list.length === 1 ? "" : "s"}`;
+
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state" style="grid-column: 1 / -1;">
+            <h3>No Collectibles Found</h3>
+            <p>Try adjusting your search or filters, or check back soon for new additions to the registry.</p>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(item => `
+        <article class="product-card">
+          <a href="products/${item.id}.html" class="product-card-image">
+            ${item.image
+              ? `<img src="${item.image}" alt="${item.name}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\\'placeholder\\'>${item.id}</div>'">`
+              : `<div class="placeholder">${item.id}</div>`}
+          </a>
+          <div class="product-card-body">
+            <div class="product-card-collection">${item.collection || "AVENVERA"}</div>
+            <h3 class="product-card-name"><a href="products/${item.id}.html">${item.name}</a></h3>
+            <div class="product-card-id">${item.id}</div>
+            <div class="product-card-meta">
+              <span class="status-badge ${getStatusClass(item)}">${item.verificationStatus || "Registered"}</span>
+              <a href="products/${item.id}.html" class="btn btn-sm btn-secondary">View Details</a>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    ["search-input", "filter-category", "filter-collection", "filter-status", "sort-by"].forEach(id => {
+      document.getElementById(id).addEventListener("input", renderItems);
+      document.getElementById(id).addEventListener("change", renderItems);
+    });
+
+    loadItems();
+  </script>
+</body>
+</html>

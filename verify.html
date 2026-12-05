@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify Your AVENVERA Collectible</title>
+  <meta name="description" content="Verify the authenticity and registration details of your AVENVERA collectible using its unique identification number.">
+  <link rel="icon" type="image/webp" href="Images/favicon.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <section class="page-header section-alt">
+    <div class="container">
+      <h1>VERIFY YOUR AVENVERA COLLECTIBLE</h1>
+      <p class="lead">Enter the unique identification number printed on your AVENVERA authentication card or packaging.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="max-width: 520px; margin: 0 auto;">
+      <form id="verify-form">
+        <div class="form-group">
+          <label class="form-label" for="item-id">Item Identification Number</label>
+          <input type="text" id="item-id" class="form-input" placeholder="Enter Item ID (e.g. AVG-001-0001)" autocomplete="off" required style="font-family: var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase;">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Verify Collectible</button>
+      </form>
+
+      <div id="verify-result" class="mt-2" style="display: none;"></div>
+
+      <div class="mt-3 text-center text-muted text-small">
+        <p>The identification number is typically found on the authentication card accompanying your collectible. It follows the format <strong>AVG-XXX-XXXX</strong>.</p>
+        <p class="mt-1">A successful verification will take you to the permanent digital record for that item.</p>
+      </div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+  <script src="header.js"></script>
+  <script src="footer.js"></script>
+  <script>
+    const form = document.getElementById("verify-form");
+    const input = document.getElementById("item-id");
+    const result = document.getElementById("verify-result");
+
+    // Auto-verify from URL parameter
+    const params = new URLSearchParams(window.location.search);
+    const urlId = params.get("id");
+    if (urlId) {
+      input.value = urlId.trim().toUpperCase();
+      verifyId(urlId.trim().toUpperCase());
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const id = input.value.trim().toUpperCase();
+      if (id) verifyId(id);
+    });
+
+    async function verifyId(id) {
+      result.style.display = "block";
+      result.innerHTML = '<div class="loading">Searching registry…</div>';
+
+      try {
+        const res = await fetch("items.json");
+        const items = await res.json();
+        const match = items.find(i => (i.id || "").toUpperCase() === id && i.published !== false);
+
+        if (match) {
+          // Redirect to product page
+          window.location.href = "products/" + match.id + ".html";
+          return;
+        }
+
+        result.innerHTML = `
+          <div style="background: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 2rem; text-align: center;">
+            <h3 style="margin-bottom: 0.75rem; color: var(--color-mid);">No Match Found</h3>
+            <p style="color: var(--color-muted); margin-bottom: 0;">No registered collectible was found with this identification number. Please check the number and try again.</p>
+          </div>`;
+      } catch (e) {
+        result.innerHTML = `
+          <div style="background: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 2rem; text-align: center;">
+            <p style="color: var(--color-muted);">Unable to reach the registry at this time. Please try again shortly.</p>
+          </div>`;
+      }
+    }
+  </script>
+</body>
+</html>

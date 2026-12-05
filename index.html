@@ -9,7 +9,7 @@
   <meta property="og:description" content="A marketplace for unique collectibles & creations. Every piece has its own identity, story and registered history.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://avenvera.com">
-  <link rel="icon" type="image/webp" href="images/favicon.webp">
+  <link rel="icon" type="image/webp" href="Images/favicon.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
@@ -79,7 +79,7 @@
     <div class="container">
       <div class="text-center" style="max-width: 720px; margin: 0 auto;">
         <h2>Uniqueness Deserves Recognition.</h2>
-        <p class="lead" style="margin: 1.5rem auto 0;">AVENVERA exists to honour objects that are truly unique. We focus on authenticity, careful documentation and transparent ownership records so that each collectible can be understood, verified and valued for what it truly is — unique.</p>
+        <p class="lead" style="margin: 1.5rem auto 0;">AVENVERA exists to honour objects that are one of a kind. We focus on authenticity, careful documentation and transparent ownership records so that each collectible can be understood, verified and valued for what it truly is — unique.</p>
       </div>
     </div>
   </section>
@@ -112,7 +112,7 @@
         grid.innerHTML = published.map(item => `
           <article class="product-card">
             <a href="products/${item.id}.html" class="product-card-image">
-              ${item.image ? `<img src="${item.image}" alt="${item.name}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'placeholder\'>${item.id}</div>'">` : `<div class="placeholder">${item.id}</div>`}
+              ${item.image ? `<img src="${item.image}" alt="${item.name}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\\'placeholder\\'>${item.id}</div>'">` : `<div class="placeholder">${item.id}</div>`}
             </a>
             <div class="product-card-body">
               <div class="product-card-collection">${item.collection || "AVENVERA"}</div>
