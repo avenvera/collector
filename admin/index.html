@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AVENVERA Admin Dashboard</title>
+  <link rel="icon" type="image/webp" href="../images/favicon.webp">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="admin-logo">
+        <h1>AVENVERA</h1>
+        <span>Admin Dashboard</span>
+      </div>
+      <nav class="admin-nav">
+        <a href="#overview" class="active" data-view="overview">Overview</a>
+        <a href="#add" data-view="add">Add New Item</a>
+        <a href="#manage" data-view="manage">Manage Items</a>
+        <a href="#transfer" data-view="transfer">Ownership Transfers</a>
+        <a href="#export" data-view="export">Export / Publish</a>
+        <a href="../index.html" target="_blank">Website Preview ↗</a>
+      </nav>
+    </aside>
+
+    <main class="admin-main">
+      <!-- Overview -->
+      <section id="view-overview" class="view">
+        <div class="admin-header">
+          <h2>Overview</h2>
+          <button class="btn btn-outline" id="btn-reload">Reload Data</button>
+        </div>
+        <div class="notice notice-info">
+          This dashboard runs entirely in your browser. Changes are stored in localStorage until you export a deployment package and commit the files to your GitHub repository.
+        </div>
+        <div class="stats-grid" id="stats-grid"></div>
+        <div class="panel">
+          <h3 style="margin-bottom: 1rem; font-size: 1rem;">Recent Items</h3>
+          <div id="recent-list"></div>
+        </div>
+      </section>
+
+      <!-- Add New Item -->
+      <section id="view-add" class="view hidden">
+        <div class="admin-header">
+          <h2>Add New Item</h2>
+        </div>
+        <div class="panel">
+          <form id="add-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Item ID *</label>
+                <input type="text" class="form-input" name="id" id="add-id" placeholder="AVG-001-0004" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Product Name *</label>
+                <input type="text" class="form-input" name="name" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Collection</label>
+                <input type="text" class="form-input" name="collection" value="The First 100">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Collection Number</label>
+                <input type="text" class="form-input" name="collectionNumber" value="001">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Item Number</label>
+                <input type="text" class="form-input" name="itemNumber" placeholder="0004">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Category</label>
+                <input type="text" class="form-input" name="category" value="Natural Gemstones">
+              </div>
+            </div>
+            <div class="form-group full">
+              <label class="form-label">Description</label>
+              <textarea class="form-textarea" name="description"></textarea>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Material / Gemstone Type</label>
+                <input type="text" class="form-input" name="material">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Weight</label>
+                <input type="text" class="form-input" name="weight" placeholder="e.g. 25 ct">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Dimensions</label>
+                <input type="text" class="form-input" name="dimensions" placeholder="e.g. 30 x 20 mm">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Colour</label>
+                <input type="text" class="form-input" name="colour">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Origin</label>
+                <input type="text" class="form-input" name="origin" value="Pakistan">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Initial Price (PKR)</label>
+                <input type="number" class="form-input" name="initialPrice">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Registration Date</label>
+                <input type="date" class="form-input" name="registrationDate" id="add-reg-date">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Current Owner</label>
+                <input type="text" class="form-input" name="currentOwner" value="AVENVERA">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Ownership Date</label>
+                <input type="date" class="form-input" name="ownershipDate" id="add-own-date">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Verification Status</label>
+                <select class="form-select" name="verificationStatus">
+                  <option value="Verified">Verified</option>
+                  <option value="Under Review">Under Review</option>
+                  <option value="Seal Broken">Seal Broken</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Seal Status</label>
+                <select class="form-select" name="sealStatus">
+                  <option value="Intact">Intact</option>
+                  <option value="Broken">Broken</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Product Status</label>
+                <select class="form-select" name="productStatus">
+                  <option value="Available">Available</option>
+                  <option value="Sold">Sold</option>
+                  <option value="Under Review">Under Review</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Published</label>
+                <select class="form-select" name="published">
+                  <option value="true">Yes — show on website</option>
+                  <option value="false">No — draft</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Product Image</label>
+                <input type="file" class="form-input" name="imageFile" accept="image/*" id="add-image">
+                <small style="color: var(--admin-muted); font-size: 0.75rem;">Saved as images/products/{ID}.webp (or original extension). You will include it in the deployment ZIP.</small>
+              </div>
+            </div>
+            <div style="margin-top: 1.5rem;">
+              <button type="submit" class="btn btn-gold">Add Collectible</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Manage Items -->
+      <section id="view-manage" class="view hidden">
+        <div class="admin-header">
+          <h2>Manage Items</h2>
+          <input type="search" class="form-input" id="manage-search" placeholder="Search ID or name…" style="max-width: 240px;">
+        </div>
+        <div class="panel table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th></th>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Collection</th>
+                <th>Owner</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="manage-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Ownership Transfer -->
+      <section id="view-transfer" class="view hidden">
+        <div class="admin-header">
+          <h2>Ownership Transfer</h2>
+        </div>
+        <div class="panel">
+          <form id="transfer-form">
+            <div class="form-group">
+              <label class="form-label">Select Item</label>
+              <select class="form-select" name="itemId" id="transfer-item" required>
+                <option value="">— Choose collectible —</option>
+              </select>
+            </div>
+            <div id="transfer-current" class="notice notice-info hidden"></div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">New Owner Name *</label>
+                <input type="text" class="form-input" name="newOwner" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Transfer Date *</label>
+                <input type="date" class="form-input" name="transferDate" id="transfer-date" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Transaction Note (optional)</label>
+              <input type="text" class="form-input" name="note" placeholder="e.g. Private sale">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Update Product Status to</label>
+              <select class="form-select" name="newStatus">
+                <option value="Sold">Sold</option>
+                <option value="Available">Available</option>
+                <option value="">Leave unchanged</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-gold">Record Transfer</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Export / Publish -->
+      <section id="view-export" class="view hidden">
+        <div class="admin-header">
+          <h2>Export / Publish</h2>
+        </div>
+        <div class="notice notice-warning">
+          <strong>Important:</strong> This dashboard cannot write directly to GitHub. After making changes, generate a deployment package, download the ZIP, then replace the corresponding files in your repository and push to GitHub Pages.
+        </div>
+        <div class="panel">
+          <h3 style="margin-bottom: 1rem; font-size: 1rem;">Data Actions</h3>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.5rem;">
+            <button class="btn" id="btn-export-json">Download items.json</button>
+            <button class="btn btn-outline" id="btn-import-json">Import items.json</button>
+            <input type="file" id="import-file" accept=".json" class="hidden">
+            <button class="btn btn-outline" id="btn-reset-demo">Reset to Demo Data</button>
+          </div>
+          <h3 style="margin-bottom: 1rem; font-size: 1rem;">Full Deployment Package</h3>
+          <p style="font-size: 0.875rem; color: var(--admin-muted); margin-bottom: 1rem;">
+            Generates a ZIP containing the updated <code>items.json</code>, all individual product HTML pages, a deployment manifest, and a short README explaining which files to add, replace or remove in your GitHub repository.
+          </p>
+          <button class="btn btn-gold" id="btn-generate-zip">Generate Deployment ZIP</button>
+          <div id="export-status" class="mt-2" style="font-size: 0.875rem;"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Edit Modal -->
+  <div id="edit-modal" class="modal-overlay hidden">
+    <div class="modal">
+      <h3>Edit Item</h3>
+      <form id="edit-form">
+        <input type="hidden" name="originalId">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Item ID</label>
+            <input type="text" class="form-input" name="id" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Name</label>
+            <input type="text" class="form-input" name="name" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Collection</label>
+            <input type="text" class="form-input" name="collection">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Category</label>
+            <input type="text" class="form-input" name="category">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Description</label>
+          <textarea class="form-textarea" name="description"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Material</label>
+            <input type="text" class="form-input" name="material">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Weight</label>
+            <input type="text" class="form-input" name="weight">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Dimensions</label>
+            <input type="text" class="form-input" name="dimensions">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Colour</label>
+            <input type="text" class="form-input" name="colour">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Origin</label>
+            <input type="text" class="form-input" name="origin">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Current Owner</label>
+            <input type="text" class="form-input" name="currentOwner">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Verification Status</label>
+            <select class="form-select" name="verificationStatus">
+              <option value="Verified">Verified</option>
+              <option value="Under Review">Under Review</option>
+              <option value="Seal Broken">Seal Broken</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Product Status</label>
+            <select class="form-select" name="productStatus">
+              <option value="Available">Available</option>
+              <option value="Sold">Sold</option>
+              <option value="Under Review">Under Review</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Seal Status</label>
+            <select class="form-select" name="sealStatus">
+              <option value="Intact">Intact</option>
+              <option value="Broken">Broken</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Published</label>
+            <select class="form-select" name="published">
+              <option value="true">Yes</option>
+              <option value="false">No</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="edit-cancel">Cancel</button>
+          <button type="submit" class="btn btn-gold">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
