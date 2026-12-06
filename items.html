@@ -70,13 +70,13 @@
   <div id="site-footer"></div>
   <script src="header.js"></script>
   <script src="footer.js"></script>
+  <script src="data.js"></script>
   <script>
     let allItems = [];
 
     async function loadItems() {
       try {
-        const res = await fetch("items.json");
-        allItems = await res.json();
+        allItems = await AvenveraData.loadItems();
         populateFilters();
         renderItems();
       } catch (e) {
@@ -86,10 +86,12 @@
     }
 
     function populateFilters() {
-      const cats = [...new Set(allItems.map(i => i.category).filter(Boolean))].sort();
-      const cols = [...new Set(allItems.map(i => i.collection).filter(Boolean))].sort();
       const catSelect = document.getElementById("filter-category");
       const colSelect = document.getElementById("filter-collection");
+      catSelect.innerHTML = '<option value="">All Categories</option>';
+      colSelect.innerHTML = '<option value="">All Collections</option>';
+      const cats = [...new Set(allItems.map(i => i.category).filter(Boolean))].sort();
+      const cols = [...new Set(allItems.map(i => i.collection).filter(Boolean))].sort();
       cats.forEach(c => {
         const opt = document.createElement("option");
         opt.value = c;
@@ -160,11 +162,13 @@
         return;
       }
 
-      grid.innerHTML = list.map(item => `
+      grid.innerHTML = list.map(item => {
+        const imgSrc = AvenveraData.resolveImage(item);
+        return `
         <article class="product-card">
           <a href="products/${item.id}.html" class="product-card-image">
-            ${item.image
-              ? `<img src="${item.image}" alt="${item.name}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\\'placeholder\\'>${item.id}</div>'">`
+            ${imgSrc
+              ? `<img src="${imgSrc}" alt="${item.name}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\\'placeholder\\'>${item.id}</div>'">`
               : `<div class="placeholder">${item.id}</div>`}
           </a>
           <div class="product-card-body">
@@ -176,8 +180,8 @@
               <a href="products/${item.id}.html" class="btn btn-sm btn-secondary">View Details</a>
             </div>
           </div>
-        </article>
-      `).join("");
+        </article>`;
+      }).join("");
     }
 
     ["search-input", "filter-category", "filter-collection", "filter-status", "sort-by"].forEach(id => {
