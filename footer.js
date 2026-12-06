@@ -23,7 +23,7 @@
             <div class="footer-heading">Contact</div>
             <div class="footer-contact">
               <a href="mailto:info@avenvera.com">info@avenvera.com</a>
-              <a href="https://wa.me/923224217059" target="_blank" rel="noopener noreferrer">WhatsApp: +92 322 4217059</a>
+              <a href="https://wa.me/923224217059" target="_blank" rel="noopener noreferrer">WhatsApp</a>
             </div>
           </div>
           <div>
